@@ -18,7 +18,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.145" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.146" />
         <PackageReference Include="Soenneker.Extensions.ServiceProvider" Version="11.0.352" />
         <PackageReference Include="Soenneker.Utils.Delay" Version="11.0.113" />
         <PackageReference Include="Soenneker.Utils.Test" Version="11.0.349" />
