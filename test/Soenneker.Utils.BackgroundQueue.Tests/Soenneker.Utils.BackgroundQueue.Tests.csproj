@@ -22,8 +22,8 @@
         <PackageReference Include="Soenneker.Extensions.ServiceProvider" Version="11.0.353" />
         <PackageReference Include="Soenneker.Utils.Delay" Version="11.0.114" />
         <PackageReference Include="Soenneker.Utils.Test" Version="11.0.349" />
-        <PackageReference Include="Soenneker.Tests.Unit" Version="11.0.1460" />
-        <PackageReference Include="TUnit" Version="1.90.1" />
+        <PackageReference Include="Soenneker.Tests.Unit" Version="11.0.1461" />
+        <PackageReference Include="TUnit" Version="1.90.2" />
     </ItemGroup>
 
     <ItemGroup>
