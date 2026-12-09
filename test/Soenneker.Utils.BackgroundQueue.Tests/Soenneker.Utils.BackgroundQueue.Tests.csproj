@@ -18,11 +18,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.153" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.155" />
         <PackageReference Include="Soenneker.Extensions.ServiceProvider" Version="11.0.354" />
-        <PackageReference Include="Soenneker.Utils.Delay" Version="11.0.115" />
+        <PackageReference Include="Soenneker.Utils.Delay" Version="11.0.117" />
         <PackageReference Include="Soenneker.Utils.Test" Version="11.0.350" />
-        <PackageReference Include="Soenneker.Tests.Unit" Version="11.0.1478" />
+        <PackageReference Include="Soenneker.Tests.Unit" Version="11.0.1481" />
         <PackageReference Include="TUnit" Version="1.90.6" />
     </ItemGroup>
 
