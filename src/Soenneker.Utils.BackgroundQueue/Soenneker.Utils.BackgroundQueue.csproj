@@ -48,6 +48,6 @@
         <PackageReference Include="Soenneker.Extensions.Double" Version="11.0.487" />
         <PackageReference Include="Soenneker.Extensions.MethodInfo" Version="11.0.391" />
         <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.149" />
-        <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.140" />
+        <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.141" />
     </ItemGroup>
 </Project>
