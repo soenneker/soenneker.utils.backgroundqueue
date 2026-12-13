@@ -43,23 +43,37 @@ public sealed class QueueInformationUtil : IQueueInformationUtil
 
     private ValueTask<int> Increment(ref int counter)
     {
+        if (!_trackCounts)
+        {
+            Interlocked.Increment(ref _totalCount);
+            return default;
+        }
+
         lock (_gate)
         {
             int count = ++counter;
             Volatile.Write(ref _totalCount, _totalCount + 1);
-            return ValueTask.FromResult(_trackCounts ? count : 0);
+            return ValueTask.FromResult(count);
         }
     }
 
     private ValueTask<int> Decrement(ref int counter)
     {
         TaskCompletionSource? signal = null;
-        int count;
+        // Without per-kind counts only a transition to empty needs to synchronize with waiters.
+        if (!_trackCounts && Interlocked.Decrement(ref _totalCount) != 0)
+            return default;
+
+        int count = 0;
         lock (_gate)
         {
-            count = --counter;
-            Volatile.Write(ref _totalCount, _totalCount - 1);
-            if (_totalCount == 0)
+            if (_trackCounts)
+            {
+                count = --counter;
+                Volatile.Write(ref _totalCount, _totalCount - 1);
+            }
+
+            if (Volatile.Read(ref _totalCount) == 0)
             {
                 signal = _emptySignal;
                 _emptySignal = null;
@@ -67,7 +81,7 @@ public sealed class QueueInformationUtil : IQueueInformationUtil
         }
 
         signal?.TrySetResult();
-        return ValueTask.FromResult(_trackCounts ? count : 0);
+        return ValueTask.FromResult(count);
     }
 
     private async ValueTask WaitUntilEmptySlow(CancellationToken cancellationToken)
@@ -77,7 +91,7 @@ public sealed class QueueInformationUtil : IQueueInformationUtil
             Task task;
             lock (_gate)
             {
-                if (_totalCount == 0)
+                if (Volatile.Read(ref _totalCount) == 0)
                     return;
 
                 // Allocate only for an actual waiter, and publish atomically with the count.
