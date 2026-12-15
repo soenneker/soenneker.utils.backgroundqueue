@@ -46,9 +46,9 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.924" />
-        <PackageReference Include="Soenneker.Extensions.Double" Version="11.0.487" />
-        <PackageReference Include="Soenneker.Extensions.MethodInfo" Version="11.0.391" />
+        <PackageReference Include="Soenneker.Extensions.Double" Version="11.0.488" />
+        <PackageReference Include="Soenneker.Extensions.MethodInfo" Version="11.0.392" />
         <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.150" />
-        <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.141" />
+        <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.142" />
     </ItemGroup>
 </Project>
