@@ -15,6 +15,11 @@ namespace Soenneker.Utils.BackgroundQueue;
 /// <inheritdoc cref="IBackgroundQueue"/>
 public sealed class BackgroundQueue : IBackgroundQueue
 {
+    private static readonly Action<ILogger, string, Exception?> _queuedTask =
+        LoggerMessage.Define<string>(LogLevel.Debug, default, "Queuing Task: {name}", new LogDefineOptions { SkipEnabledCheck = true });
+    private static readonly Action<ILogger, string, Exception?> _queuedValueTask =
+        LoggerMessage.Define<string>(LogLevel.Debug, default, "Queuing ValueTask: {name}", new LogDefineOptions { SkipEnabledCheck = true });
+
     private readonly Channel<WorkItemEnvelope> _channel;
 
     private readonly int _queueLimit;
@@ -88,7 +93,7 @@ public sealed class BackgroundQueue : IBackgroundQueue
         }
 
         if (_log && _logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Queuing ValueTask: {name}", workItem.Method.GetSignature());
+            _queuedValueTask(_logger, workItem.Method.GetSignature(), null);
     }
 
     public async ValueTask QueueTask(Func<CancellationToken, Task> workItem, CancellationToken cancellationToken = default)
@@ -117,7 +122,7 @@ public sealed class BackgroundQueue : IBackgroundQueue
         }
 
         if (_log && _logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Queuing Task: {name}", workItem.Method.GetSignature());
+            _queuedTask(_logger, workItem.Method.GetSignature(), null);
     }
 
     public async ValueTask QueueValueTask<TState>(TState state, ValueTaskWorkItem<TState> workItem, CancellationToken cancellationToken = default)
@@ -147,7 +152,7 @@ public sealed class BackgroundQueue : IBackgroundQueue
         }
 
         if (_log && _logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Queuing ValueTask: {name}", workItem.Method.GetSignature());
+            _queuedValueTask(_logger, workItem.Method.GetSignature(), null);
     }
 
     public async ValueTask QueueTask<TState>(TState state, TaskWorkItem<TState> workItem, CancellationToken cancellationToken = default)
@@ -176,7 +181,7 @@ public sealed class BackgroundQueue : IBackgroundQueue
         }
 
         if (_log && _logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Queuing Task: {name}", workItem.Method.GetSignature());
+            _queuedTask(_logger, workItem.Method.GetSignature(), null);
     }
 
     public ValueTask<WorkItemEnvelope> Dequeue(CancellationToken cancellationToken = default) => _channel.Reader.ReadAsync(cancellationToken);
