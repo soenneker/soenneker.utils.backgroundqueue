@@ -48,7 +48,7 @@
         <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.927" />
         <PackageReference Include="Soenneker.Extensions.Double" Version="11.0.490" />
         <PackageReference Include="Soenneker.Extensions.MethodInfo" Version="11.0.393" />
-        <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.151" />
+        <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.152" />
         <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.143" />
     </ItemGroup>
 </Project>
